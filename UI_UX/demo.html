@@ -66,16 +66,16 @@
     .top-chrome { position: fixed; z-index: 22; top: 0; left: 50%; display: flex; width: min(100%, 768px); height: calc(48px + env(safe-area-inset-top)); align-items: center; justify-content: space-between; padding: env(safe-area-inset-top) max(14px,env(safe-area-inset-left)) 0; background: var(--paper); box-shadow: 0 6px 16px rgba(0,0,0,.09); pointer-events: none; transform: translateX(-50%); transition: opacity .22s ease, transform .24s ease, background .18s ease; }
     .top-chrome[hidden] { display: none; }
     .top-chrome.is-hidden { opacity: 0; transform: translate(-50%, -105%); }
-    .global-avatar-button { position: relative; z-index: 1; display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; overflow: hidden; padding: 0; border: 2px solid rgba(255,255,255,.86); border-radius: 50%; background: linear-gradient(145deg,#d8c7ad,#b7877a 58%,#596a67); box-shadow: 0 0 0 1px rgba(118,47,64,.2),0 4px 11px rgba(0,0,0,.14); color: white; cursor: pointer; font-family: var(--condensed); font-size: 11px; pointer-events: auto; transition: transform .2s, box-shadow .2s; }
+    .global-avatar-button { position: relative; z-index: 1; display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; overflow: hidden; padding: 0; border: 2px solid rgba(255,255,255,.86); border-radius: 50%; background: linear-gradient(145deg,#d8c7ad,#b7877a 58%,#596a67); box-shadow: 0 0 0 1px rgba(211,46,39,.2),0 4px 11px rgba(0,0,0,.14); color: white; cursor: pointer; font-family: var(--condensed); font-size: 11px; pointer-events: auto; transition: transform .2s, box-shadow .2s; }
     .global-avatar-button[hidden] { display: none; }
-    .global-avatar-button:hover { transform: scale(1.04); box-shadow: 0 0 0 1px rgba(118,47,64,.2),0 6px 15px rgba(0,0,0,.18); }
+    .global-avatar-button:hover { transform: scale(1.04); box-shadow: 0 0 0 1px rgba(211,46,39,.2),0 6px 15px rgba(0,0,0,.18); }
     .global-avatar-button img { width: 100%; height: 100%; object-fit: cover; }
     .screen-brand { position: relative; display: flex; min-width: 0; height: 32px; align-items: center; gap: 8px; color: var(--ink); pointer-events: none; }
     .screen-brand[hidden] { display: none; }
     .screen-brand-mark { display: grid; width: 26px; height: 26px; flex: 0 0 26px; place-items: center; border-radius: 8px; background: var(--red); box-shadow: 0 3px 8px rgba(211,46,39,.2); color: white; font-family: var(--condensed); font-size: 12px; letter-spacing: -1.2px; line-height: 1; transform: rotate(-7deg); }
     .screen-brand-divider { width: 1px; height: 15px; background: var(--line); }
     .screen-brand-name { font-size: 8px; font-weight: 800; letter-spacing: 1px; }
-    .screen:not(.player-screen) { padding-top: 48px; }
+    .screen:not(.player-screen) { padding-top: 56px; }
     .step-row { display: flex; align-items: center; justify-content: space-between; min-height: 45px; }
     .step-caption { color: var(--soft-ink); font-size: 11px; letter-spacing: .7px; text-transform: uppercase; }
     .step-button { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 14px; }
@@ -85,6 +85,8 @@
     .outline-pill { display: inline-flex; min-height: 31px; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid var(--ink); border-radius: 99px; background: transparent; font-size: 10px; text-transform: uppercase; }
     .black-button { display: flex; min-height: 58px; align-items: center; justify-content: center; gap: 13px; border: 0; border-radius: 99px; background: var(--action-bg); color: var(--action-ink); cursor: pointer; font-size: 17px; letter-spacing: .6px; text-transform: uppercase; transition: transform .18s, background .18s; }
     .black-button:hover { transform: translateY(-2px); background: var(--action-hover); }
+    .black-button.brand-button { background: var(--red); box-shadow: 0 6px 15px rgba(211,46,39,.2); color: white; }
+    .black-button.brand-button:hover { background: var(--red); filter: brightness(.94); }
     .arrow { font-size: 22px; line-height: 1; }
     .barcode { height: 21px; width: 80px; background: repeating-linear-gradient(90deg, #090909 0 1px, transparent 1px 3px, #090909 3px 5px, transparent 5px 7px, #090909 7px 8px, transparent 8px 11px); }
     .mono { font-family: "Courier New", monospace; letter-spacing: .6px; }
@@ -291,8 +293,9 @@
     .journal-brand { font-size: 17px; font-weight: 800; letter-spacing: .7px; }
     .journal-hero { margin: 12px 0 13px; }
     .journal-date-row { display: flex; align-items: center; gap: 12px; margin-bottom: 17px; }
-    .journal-date-stamp { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; gap: 3px; min-width: 154px; padding: 9px 12px 10px 21px; border: 1px solid rgba(48,35,27,.28); border-radius: 5px 12px 12px 5px; background: radial-gradient(circle at 0 12px, var(--paper) 0 5px, transparent 5.6px) left center / 9px 22px repeat-y, linear-gradient(135deg,#fff1d8,#e7d5b6); box-shadow: 0 10px 17px rgba(59,42,29,.12); color: #141412; isolation: isolate; transform: rotate(-3deg) translate(-2px,-2px); }
-    .journal-date-stamp:before { position: absolute; z-index: -1; inset: 3px -6px -7px 6px; border-radius: 5px 12px 12px 5px; background: linear-gradient(145deg,#c8a47f,#aa8064); box-shadow: 0 7px 12px rgba(44,31,23,.16); content: ""; transform: rotate(4deg); }
+    .journal-date-ticket { position: relative; flex: 0 0 auto; isolation: isolate; transform: rotate(-3deg) translate(-2px,-2px); }
+    .journal-date-ticket:before { position: absolute; z-index: -1; inset: 5px -5px -8px 9px; border-radius: 5px 12px 12px 5px; background: var(--red); box-shadow: 0 6px 11px rgba(211,46,39,.24); content: ""; }
+    .journal-date-stamp { position: relative; z-index: 0; display: flex; flex: 0 0 auto; flex-direction: column; gap: 3px; min-width: 154px; padding: 9px 12px 10px 21px; border: 1px solid rgba(48,35,27,.28); border-radius: 5px 12px 12px 5px; background: radial-gradient(circle at 0 12px, var(--paper) 0 5px, transparent 5.6px) left center / 9px 22px repeat-y, linear-gradient(135deg,#fff1d8,#e7d5b6); box-shadow: 0 3px 8px rgba(211,46,39,.12); color: #141412; }
     .journal-date-stamp:after { position: absolute; top: 7px; bottom: 7px; left: 13px; border-left: 1px dashed rgba(63,45,32,.48); content: ""; }
     .journal-date-stamp small { font-size: 7px; font-weight: 700; letter-spacing: .8px; }
     .journal-date-stamp strong { font-family: "Courier New",monospace; font-size: clamp(19px,5.4cqw,29px); line-height: 1; letter-spacing: 1px; }
@@ -615,32 +618,33 @@
         radial-gradient(ellipse at 50% 34%, rgba(255,255,255,.92), transparent 43%),
         repeating-linear-gradient(117deg, rgba(0,0,0,.014) 0 1px, transparent 1px 5px),
         var(--paper);
-      transition: opacity .65s cubic-bezier(.2,.7,.25,1);
+      transition: opacity .8s cubic-bezier(.22,.72,.24,1);
     }
     .start-screen.dismissed { opacity: 0; pointer-events: none; }
     .start-content { position: relative; display: flex; width: min(100%, 430px); min-height: min(670px, 85svh); flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .start-index { position: absolute; top: 0; left: 0; color: var(--soft-ink); font-size: 10px; letter-spacing: 1.2px; }
     .start-mark-stage { position: relative; display: grid; width: 230px; height: 245px; place-items: center; margin-bottom: 27px; }
-    .start-orbit { position: absolute; width: 214px; height: 214px; border: 1px solid rgba(8,8,8,.17); border-radius: 50%; animation: orbit-turn 1.35s cubic-bezier(.2,.8,.2,1) both; }
+    .start-orbit { position: absolute; width: 214px; height: 214px; border: 1px solid rgba(8,8,8,.17); border-radius: 50%; animation: orbit-turn 1.65s cubic-bezier(.22,.72,.24,1) both; }
     .start-orbit:before, .start-orbit:after { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--red); content: ""; }
     .start-orbit:before { top: 29px; right: 26px; }
     .start-orbit:after { bottom: 27px; left: 18px; width: 7px; height: 7px; background: #171715; }
-    @keyframes orbit-turn { to { transform: rotate(360deg); } }
-    .start-logo { position: relative; z-index: 1; display: grid; width: 120px; height: 120px; place-items: center; border-radius: 38px; background: var(--red); box-shadow: 0 23px 42px rgba(211,46,39,.27); color: white; font-family: var(--condensed); font-size: 75px; letter-spacing: -7px; transform: rotate(-7deg); animation: logo-arrive .8s cubic-bezier(.2,1.4,.4,1) both; }
-    @keyframes logo-arrive { from { opacity: 0; transform: translateY(22px) scale(.65) rotate(-17deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(-7deg); } }
+    @keyframes orbit-turn { from { opacity: 0; transform: scale(.88) rotate(-24deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    .start-logo { position: relative; z-index: 1; display: grid; width: 120px; height: 120px; place-items: center; border-radius: 38px; background: var(--red); box-shadow: 0 23px 42px rgba(211,46,39,.27); color: white; font-family: var(--condensed); font-size: 75px; letter-spacing: -7px; transform: rotate(-7deg); animation: logo-arrive 1s cubic-bezier(.22,.72,.24,1) both; }
+    @keyframes logo-arrive { from { opacity: 0; transform: translateY(14px) scale(.9) rotate(-13deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(-7deg); } }
     .start-tile { position: absolute; display: flex; width: 96px; height: 108px; flex-direction: column; justify-content: space-between; padding: 9px; border: 1px solid rgba(20,20,20,.14); border-radius: 12px; background: linear-gradient(145deg, #e8dfd1, #d5c9b8); box-shadow: 0 14px 27px rgba(0,0,0,.11); color: #141412; text-align: left; }
     .start-tile:after { width: 40px; height: 16px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px); content: ""; }
     .start-tile span { font-size: 7px; letter-spacing: .8px; }
     .start-tile strong { font-family: var(--condensed); font-size: 17px; line-height: .9; }
-    .start-tile.one { top: 14px; left: -3px; transform: rotate(-11deg); animation: tile-one .75s .1s both; }
-    .start-tile.two { right: -5px; bottom: 8px; background: linear-gradient(150deg, #d7d3de, #edc0aa 55%, #c4d2bf); transform: rotate(9deg); animation: tile-two .8s .18s both; }
-    @keyframes tile-one { from { opacity: 0; transform: translateX(-24px) rotate(-18deg); } to { opacity: 1; transform: rotate(-11deg); } }
-    @keyframes tile-two { from { opacity: 0; transform: translateX(24px) rotate(18deg); } to { opacity: 1; transform: rotate(9deg); } }
+    .start-tile.one { top: 14px; left: -3px; transform: rotate(-11deg); animation: tile-one .95s .1s cubic-bezier(.22,.72,.24,1) both; }
+    .start-tile.two { right: -5px; bottom: 8px; background: linear-gradient(150deg, #d7d3de, #edc0aa 55%, #c4d2bf); transform: rotate(9deg); animation: tile-two 1s .16s cubic-bezier(.22,.72,.24,1) both; }
+    @keyframes tile-one { from { opacity: 0; transform: translateX(-14px) rotate(-16deg) scale(.97); } to { opacity: 1; transform: rotate(-11deg) scale(1); } }
+    @keyframes tile-two { from { opacity: 0; transform: translateX(14px) rotate(14deg) scale(.97); } to { opacity: 1; transform: rotate(9deg) scale(1); } }
+    .start-index, .start-eyebrow, .start-title, .start-copy, .start-footer { animation: intro-text .9s .2s cubic-bezier(.22,.72,.24,1) both; }
+    @keyframes intro-text { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .start-eyebrow { margin: 0 0 10px; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
     .start-title { max-width: 410px; margin: 0; font-size: clamp(43px, 11vw, 72px); line-height: .83; }
     .start-title span { display: block; }
     .start-copy { max-width: 290px; margin: 17px 0 25px; color: var(--soft-ink); font-size: 12px; line-height: 1.65; }
-    .start-button { width: min(100%, 350px); min-height: 57px; border-radius: 99px; font-family: var(--condensed); font-size: 19px; letter-spacing: .5px; }
     .start-footer { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; color: var(--soft-ink); font-size: 9px; letter-spacing: .7px; }
     .glass-dock {
       position: fixed; z-index: 20; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%;
@@ -657,7 +661,7 @@
     .dock-items { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); align-items: stretch; gap: 3px; }
     .dock-button { position: relative; display: flex; min-width: 0; min-height: 43px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 1px; border: 0; border-radius: 15px; background: transparent; color: var(--dock-inactive); cursor: pointer; transition: background .18s, color .18s; }
     .dock-button:hover:not(.active) { background: var(--dock-hover); color: var(--dock-hover-ink); }
-    .dock-button.active { background: #762f40; color: white; }
+    .dock-button.active { background: var(--red); color: white; }
     .dock-icon { display: grid; width: 20px; height: 20px; place-items: center; font-size: 16px; line-height: 1; }
     .dock-label { max-width: 100%; overflow: hidden; font-size: 7.5px; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
     .dock-button.active .dock-label { color: white; font-weight: 750; }
@@ -712,7 +716,7 @@
       .moti-feature-bottom .barcode { width: 72px; }
       .journal-screen { padding-top: 10px; }
       .journal-date-row { gap: 9px; margin-bottom: 14px; }
-      .journal-date-stamp { padding: 8px 10px; }
+      .journal-date-stamp { padding: 8px 10px 8px 18px; }
       .journal-date-label { font-size: 22px; }
       .journal-question { font-size: clamp(35px,10.5cqw,52px); }
       .journal-entry-card, .journal-insight { padding: 12px; }
@@ -811,7 +815,7 @@
       </div>
       <div class="welcome-access"><span class="outline-pill">ACCESS GRANTED</span></div>
       <div class="welcome-sticker" aria-hidden="true"></div>
-      <button class="black-button welcome-cta" data-go="today">GET STARTED <span class="arrow">↗</span></button>
+      <button class="black-button brand-button welcome-cta" data-go="today">GET STARTED <span class="arrow">↗</span></button>
       <div class="welcome-note"><span>01 — YOUR JOURNEY STARTS HERE</span><span>ME®</span></div>
     </section>
 
@@ -828,7 +832,7 @@
             <path d="M5 67 C27 56 34 27 54 41 S82 68 101 42 S126 62 147 37 S171 58 194 43 S218 57 238 22 S263 58 282 38 S304 54 326 35 S357 45 395 9"/>
           </svg>
           <div class="value-meta"><span class="live-label">LIVE NOW</span><span class="mono">00:14</span><span class="mono">SYS.ACT 1.2</span></div>
-          <button class="black-button value-start" id="timer-button">START SESSION <span class="arrow">↗</span></button>
+          <button class="black-button brand-button value-start" id="timer-button">START SESSION <span class="arrow">↗</span></button>
         </article>
         <div class="mini-stack">
           <article class="dash-card mini-id">
@@ -1031,14 +1035,14 @@
         <div class="criteria-row"><span class="criteria-check">✓✓</span><span>Initial checks</span><span class="criteria-state">Pending review</span></div>
       </article>
       <div class="evidence-footer"><span>ME · YOUR VALUE ARCHIVE</span><span>05 — 08</span></div>
-      <button class="black-button evidence-cta" id="submit-evidence">CONTINUE <span class="arrow">→</span></button>
+      <button class="black-button brand-button evidence-cta" id="submit-evidence">CONTINUE <span class="arrow">→</span></button>
       <div class="step-row" style="min-height:25px"><span class="step-caption">SECURE · PERSONAL · YOURS</span><button class="step-button" data-go="today" aria-label="Return to Today">→</button></div>
     </section>
 
     <section class="screen journal-screen" id="journal" aria-labelledby="journal-title">
       <div class="journal-hero">
         <div class="journal-date-row">
-          <div class="journal-date-stamp"><small id="journal-date-long">DECEMBER 04, 2026</small><strong id="journal-date-number">04.12.26</strong><span>DATE PASS</span></div>
+          <div class="journal-date-ticket"><div class="journal-date-stamp"><small id="journal-date-long">DECEMBER 04, 2026</small><strong id="journal-date-number">04.12.26</strong><span>DATE PASS</span></div></div>
           <span class="journal-date-label">A NOTE<br>TO YOURSELF</span>
         </div>
         <h1 class="journal-question" id="journal-title">How was<br>your day?</h1>
@@ -1058,7 +1062,7 @@
           <div><span class="journal-insight-label">A MOMENT TO NOTICE</span><p>Small moments of reflection can help you see how far you have come.</p></div>
           <strong class="journal-insight-number" aria-hidden="true">7</strong>
         </article>
-        <button class="black-button journal-save" type="submit">SAVE JOURNAL <span class="arrow">▣</span></button>
+        <button class="black-button brand-button journal-save" type="submit">SAVE JOURNAL <span class="arrow">▣</span></button>
       </form>
       <p class="journal-note" id="journal-note">Your entry is only kept in this demo session. No AI analysis is enabled.</p>
     </section>
@@ -1102,7 +1106,7 @@
             </div>
           </div>
         </details>
-        <button class="black-button profile-save" type="submit">SAVE MY STYLE <span class="arrow">↗</span></button>
+        <button class="black-button brand-button profile-save" type="submit">SAVE MY STYLE <span class="arrow">↗</span></button>
         <p class="profile-note">A more complete account and synced profile will be connected in the ME app.</p>
       </form>
       <input id="profile-avatar-input" type="file" accept="image/*" hidden>
@@ -1164,7 +1168,6 @@
       <p class="start-eyebrow">YOUR LIFE, IN PROGRESS</p>
       <h1 class="display start-title" id="start-title"><span>MAKE YOUR</span><span>VALUE VISIBLE.</span></h1>
       <p class="start-copy">A space to see who you are becoming — through every hour of practice, every skill, and every milestone.</p>
-      <button class="black-button start-button" id="start-button">START YOUR JOURNEY <span class="arrow">↗</span></button>
       <div class="start-footer"><span>01 — BEGIN ANYWHERE</span><span>ME® · EST. TODAY</span></div>
     </div>
   </section>
@@ -1201,7 +1204,6 @@
       const screens = screenIds.map(function (id) { return document.getElementById(id); });
       const prototype = document.querySelector(".prototype");
       const startScreen = document.getElementById("start-screen");
-      const startButton = document.getElementById("start-button");
       const dock = document.getElementById("glass-dock");
       const topChrome = document.getElementById("top-chrome");
       const bottomFade = document.getElementById("bottom-fade");
@@ -2169,7 +2171,7 @@
       });
 
       const splashStartedAt = performance.now();
-      const introAnimationDuration = 1350;
+      const introAnimationDuration = 1650;
       let startInProgress = false;
       let splashTimeout;
       function launchPrototype() {
@@ -2180,7 +2182,6 @@
         window.setTimeout(function () { startScreen.classList.add("dismissed"); }, remainingAnimation);
       }
       splashTimeout = window.setTimeout(launchPrototype, 2000);
-      startButton.addEventListener("click", launchPrototype);
 
       let touchStart = null;
       prototype.addEventListener("touchstart", function (event) {
